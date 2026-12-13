@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>BambuSaúde — Calculadora de IMC Online Grátis, Calorias por Dia, Água, Sono e Mais</title>
+<meta name="description" content="Calculadora de IMC online grátis com classificação da OMS, quantas calorias devo comer por dia (TMB e macros), quantos litros de água por dia, ciclo do sono, frequência cardíaca alvo, peso ideal, calculadora de gravidez e conversor de glicemia. Sem login, direto no navegador.">
+<meta name="keywords" content="calculadora de IMC online grátis, IMC ideal, quantas calorias devo comer por dia, calculadora de calorias, TMB, macros, quantos litros de água por dia, calculadora de água, ciclo do sono, que horas devo dormir, frequência cardíaca alvo, zonas de treino, peso ideal, percentual de gordura, calculadora de gravidez, data provável do parto, conversor de glicemia, pressão arterial classificação">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mariobignami.github.io/bambu-saude/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BambuSaúde">
+<meta property="og:title" content="BambuSaúde — Calculadora de IMC, Calorias, Água e Sono Grátis">
+<meta property="og:description" content="IMC com classificação da OMS, calorias e macros por dia, água por dia, ciclo do sono, frequência cardíaca, peso ideal, gravidez e glicemia. Grátis, sem login, no navegador.">
+<meta property="og:url" content="https://mariobignami.github.io/bambu-saude/">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="BambuSaúde — Calculadoras de Saúde Grátis">
+<meta name="twitter:description" content="Calculadora de IMC online grátis, calorias por dia, litros de água por dia, ciclo do sono, peso ideal e calculadora de gravidez. Sem login.">
+<meta name="google-adsense-account" content="ca-pub-5726177251340565">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='1.5' y='1.5' width='45' height='45' rx='12' fill='%230d5c36'/%3E%3Crect x='7' y='7' width='6' height='34' rx='3' fill='%238fe3ae'/%3E%3Crect x='7' y='17.5' width='6' height='2.4' fill='%230d5c36'/%3E%3Crect x='7' y='28.5' width='6' height='2.4' fill='%230d5c36'/%3E%3Cpath d='M31 36s-9.5-5.6-9.5-12A5.4 5.4 0 0 1 31 20a5.4 5.4 0 0 1 9.5 4c0 6.4-9.5 12-9.5 12z' fill='%23ff5d73'/%3E%3Cpolyline points='24,27 28,27 30,23.5 32.5,30 34,27 38,27' fill='none' stroke='%23fff' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3XKNFJ2JWL"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-3XKNFJ2JWL');</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5726177251340565" crossorigin="anonymous"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"BambuSaúde","url":"https://mariobignami.github.io/bambu-saude/","applicationCategory":"HealthApplication","operatingSystem":"Web","inLanguage":["pt-BR","en","es"],"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"},"description":"Calculadoras de saúde grátis: IMC com classificação da OMS, calorias e macros por dia, água por dia, ciclo do sono, frequência cardíaca alvo, peso ideal e percentual de gordura, calculadora de gravidez e conversor de glicemia e colesterol.","featureList":["Calculadora de IMC","Calorias TMB/TDEE e macros","Água por dia","Ciclo do sono","Frequência cardíaca alvo e zonas","Peso ideal e percentual de gordura","Calculadora de gravidez","Conversor de glicemia e colesterol e classificação da pressão arterial"]}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Qual é o IMC ideal?","acceptedAnswer":{"@type":"Answer","text":"Pela classificação da OMS, o IMC considerado saudável fica entre 18,5 e 24,9. Abaixo de 18,5 é baixo peso; de 25 a 29,9, sobrepeso; e a partir de 30, obesidade. O IMC é uma triagem geral e não distingue massa muscular de gordura."}},
+{"@type":"Question","name":"Quantas calorias devo comer por dia?","acceptedAnswer":{"@type":"Answer","text":"Depende da sua taxa metabólica basal (TMB) e do nível de atividade. A calculadora usa a equação de Mifflin-St Jeor para estimar a TMB e multiplica pelo fator de atividade para chegar ao gasto diário total; para perder peso, costuma-se reduzir cerca de 500 kcal desse total."}},
+{"@type":"Question","name":"Quantos litros de água devo beber por dia?","acceptedAnswer":{"@type":"Answer","text":"Uma referência comum é cerca de 35 ml por quilo de peso corporal por dia, ajustando para cima em dias de exercício ou calor. Para uma pessoa de 70 kg, isso dá aproximadamente 2,45 litros por dia."}},
+{"@type":"Question","name":"Que horas devo dormir para acordar bem?","acceptedAnswer":{"@type":"Answer","text":"O sono acontece em ciclos de cerca de 90 minutos. Acordar no fim de um ciclo tende a ser mais fácil do que no meio dele, então vale contar ciclos completos a partir da hora de dormir, somando uns 14 minutos para pegar no sono."}},
+{"@type":"Question","name":"Como calcular a data provável do parto?","acceptedAnswer":{"@type":"Answer","text":"Pela regra de Naegele, soma-se 280 dias (40 semanas) ao primeiro dia da última menstruação. É uma estimativa: apenas uma minoria dos bebês nasce exatamente nessa data, e o acompanhamento pré-natal confirma a idade gestacional."}},
+{"@type":"Question","name":"As calculadoras do BambuSaúde substituem um médico?","acceptedAnswer":{"@type":"Answer","text":"Não. Os resultados são estimativas educacionais baseadas em fórmulas gerais citadas em cada ferramenta. Diagnóstico e tratamento só com um profissional de saúde."}}
+]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:#edf5ef;--surface:#fff;--surface2:#e0efe4;--ink:#12271a;--muted:#4f6d59;--line:#cfe2d4;--accent:#12824b;--accent-ink:#fff;--accent-soft:#d8f0e0;--heart:#e0455a;--warn:#b7791f;--err:#c0392b;--shadow:0 1px 2px rgba(10,45,25,.06),0 8px 24px rgba(10,45,25,.07);--radius:14px}
+@media(prefers-color-scheme:dark){:root{--bg:#0a1510;--surface:#112019;--surface2:#182b20;--ink:#e2f2e7;--muted:#93b39d;--line:#21382a;--accent:#2fbf71;--accent-ink:#04160c;--accent-soft:#14301f;--heart:#ff7186;--warn:#e0aa4e;--err:#f1948a;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header-in{max-width:1080px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;background:none;border:0;padding:4px 0;color:var(--ink);min-height:40px}
+.brand .hl{color:var(--accent)}
+.family-badge{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:.8rem;font-weight:600;color:var(--muted);text-decoration:none;min-height:36px}
+.family-badge:hover{color:var(--accent);border-color:var(--accent)}
+.header-spacer{flex:1}
+.lang-switch{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-switch button{border:0;background:none;padding:7px 12px;min-height:36px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px;width:100%}
+.hero{padding:40px 0 6px;text-align:center}
+.hero h1{font-size:clamp(1.65rem,4.5vw,2.5rem);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 .hl{color:var(--accent)}
+.hero p{margin:0 auto;max-width:640px;color:var(--muted)}
+.search-row{max-width:560px;margin:24px auto 0}
+.search-row input{width:100%;padding:13px 18px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:1rem;box-shadow:var(--shadow);outline:none;min-height:48px}
+.search-row input:focus{border-color:var(--accent)}
+.disclaimer{max-width:640px;margin:16px auto 0;color:var(--muted);font-size:.86rem;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 14px;text-align:left}
+.disclaimer b{color:var(--heart)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 18px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:38px;font-weight:600;font-size:.9rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;padding-bottom:20px}
+.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);width:100%}
+.card:hover{border-color:var(--accent)}
+.card .tile{width:44px;height:44px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.card .tile svg{width:24px;height:24px}
+.card h3{margin:0;font-size:1.02rem}.card p{margin:0;color:var(--muted);font-size:.9rem}
+.history{padding-bottom:20px}
+.history .panel{margin-bottom:0}
+.hist-item{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.hist-item:last-child{border-bottom:0}
+.hist-item .when{color:var(--muted);font-size:.82rem;white-space:nowrap}
+.seo-text{max-width:760px;margin:10px auto 0;padding-bottom:8px}
+.seo-text h2{font-size:1.25rem;margin:26px 0 8px}
+.seo-text p{color:var(--muted);margin:0 0 10px}
+.seo-text details{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.seo-text summary{font-weight:600;padding:10px 0;cursor:pointer;min-height:40px}
+.seo-text details p{padding-bottom:8px}
+.tool-view{padding:22px 0 48px}
+.back-btn{background:none;border:0;color:var(--accent);font-weight:600;padding:8px 4px;min-height:40px;font-size:.95rem}
+.tool-view h2{margin:2px 0 4px;font-size:1.5rem}
+.tool-view .sub{color:var(--muted);margin:0 0 18px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+.panel h3{margin:0 0 12px;font-size:1rem}
+.opts{display:flex;gap:12px;flex-wrap:wrap;align-items:end}
+.opts .field{display:flex;flex-direction:column;gap:5px;flex:1 1 130px;min-width:0}
+.opts label{font-size:.85rem;font-weight:600;color:var(--muted)}
+input[type=text],input[type=number],input[type=date],input[type=time],select{border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 12px;min-height:44px;outline:none;width:100%;max-width:100%}
+input:focus,select:focus{border-color:var(--accent)}
+.seg{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--bg)}
+.seg button{flex:1;border:0;background:none;padding:9px 10px;min-height:44px;font-weight:600;font-size:.9rem;color:var(--muted);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;min-height:40px;font-weight:600;font-size:.9rem}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{color:var(--accent-ink);opacity:.92}
+.btn:disabled{opacity:.45;cursor:default}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:10px}
+.stat{background:var(--surface2);border-radius:11px;padding:12px;text-align:center;min-width:0}
+.stat b{display:block;font-size:1.4rem;line-height:1.2;color:var(--accent);overflow-wrap:anywhere}
+.stat b.heart{color:var(--heart)}
+.stat span{font-size:.8rem;color:var(--muted);font-weight:600}
+.result-note{margin:12px 0 0;color:var(--muted);font-size:.92rem}
+.result-note b{color:var(--ink)}
+.source-note{margin:12px 0 0;color:var(--muted);font-size:.82rem;border-top:1px dashed var(--line);padding-top:10px}
+.empty-note{color:var(--muted);margin:0}
+.scale{margin-top:16px}
+.scale-bar{position:relative;height:14px;border-radius:999px;background:linear-gradient(90deg,#4aa3df 0 18%,#2fbf71 18% 42%,#e8c547 42% 58%,#e8873a 58% 74%,#e0455a 74% 100%)}
+.scale-marker{position:absolute;top:-5px;width:4px;height:24px;border-radius:2px;background:var(--ink);transform:translateX(-50%);transition:left .25s ease}
+.scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem;margin-top:6px;font-family:"IBM Plex Mono",monospace}
+table.zones{width:100%;border-collapse:collapse;font-size:.92rem}
+table.zones th,table.zones td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+table.zones th{color:var(--muted);font-size:.8rem}
+table.zones tr:last-child td{border-bottom:0}
+.zone-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:baseline}
+.macro-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin-top:14px;background:var(--surface2)}
+.macro-bar div{height:100%}
+.macro-legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:.86rem;color:var(--muted)}
+.progress{height:12px;border-radius:999px;background:var(--surface2);overflow:hidden;margin-top:10px}
+.progress>div{height:100%;background:var(--heart);border-radius:999px;transition:width .25s ease;max-width:100%}
+.times{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(120px,100%),1fr));gap:10px}
+.time-opt{background:var(--surface2);border-radius:11px;padding:12px;text-align:center}
+.time-opt b{display:block;font-size:1.3rem;color:var(--accent);font-family:"IBM Plex Mono",monospace}
+.time-opt.best{outline:2px solid var(--accent)}
+.time-opt span{font-size:.8rem;color:var(--muted);font-weight:600}
+.glasses{font-size:1.5rem;letter-spacing:4px;margin-top:10px;word-break:break-all;line-height:1.4}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:50;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+.ad-slot{max-width:1080px;margin:0 auto;padding:0 16px}
+.ad-slot ins{display:block}
+footer{border-top:1px solid var(--line);padding:28px 16px 44px;text-align:center;color:var(--muted);font-size:.9rem;margin-top:10px}
+footer .fam-title{font-weight:700;color:var(--ink);margin-bottom:12px}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;max-width:900px;margin:0 auto 16px}
+footer nav a{color:var(--muted);text-decoration:none;padding:6px 2px;min-height:36px;display:inline-flex;align-items:center}
+footer nav a:hover{color:var(--accent)}
+footer nav a.current{color:var(--accent);font-weight:700}
+footer .foot-disc{max-width:640px;margin:0 auto 10px;font-size:.84rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="header-in">
+<button class="brand" id="brandBtn" aria-label="BambuSaúde">
+<svg width="34" height="34" viewBox="0 0 48 48" role="img" aria-label="Logotipo do BambuSaúde: talo de bambu ao lado de um coração com linha de pulso"><rect x="1.5" y="1.5" width="45" height="45" rx="12" fill="#0d5c36"/><rect x="7" y="7" width="6" height="34" rx="3" fill="#8fe3ae"/><rect x="7" y="17.5" width="6" height="2.4" fill="#0d5c36"/><rect x="7" y="28.5" width="6" height="2.4" fill="#0d5c36"/><path d="M31 36s-9.5-5.6-9.5-12A5.4 5.4 0 0 1 31 20a5.4 5.4 0 0 1 9.5 4c0 6.4-9.5 12-9.5 12z" fill="#ff5d73"/><polyline points="24,27 28,27 30,23.5 32.5,30 34,27 38,27" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<span>Bambu<span class="hl">Saúde</span></span></button>
+<a class="family-badge" href="https://mariobignami.github.io/">🎋 <span id="badgeText">Família Bambu</span></a>
+<div class="header-spacer"></div>
+<div class="lang-switch" role="group" aria-label="Language">
+<button data-lang="pt" aria-pressed="true">PT</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button>
+</div>
+</div></header>
+
+<main class="wrap">
+<section id="homeView">
+<div class="hero">
+<h1 id="heroTitle">Calculadoras de <span class="hl">saúde</span>, grátis e sem login</h1>
+<p id="heroSub">IMC, calorias, sono, água, frequência cardíaca e mais, com fórmulas reconhecidas. Tudo calculado no seu navegador: nada sai do seu aparelho.</p>
+<div class="search-row"><input type="search" id="searchInput" autocomplete="off" placeholder="Buscar ferramenta…" aria-label="Buscar ferramenta"></div>
+<div class="disclaimer" id="disclaimerBox"><b>Aviso:</b> os resultados são estimativas baseadas em fórmulas gerais e não substituem a avaliação de um médico ou outro profissional de saúde.</div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="grid" id="toolGrid"></div>
+<div class="history" id="historyBox" hidden>
+<div class="panel">
+<h3 id="historyTitle">Resultados salvos</h3>
+<div id="historyList"></div>
+<div class="btn-row"><button class="btn" id="historyClear">Limpar histórico</button></div>
+</div>
+</div>
+
+<article class="seo-text" id="seoText">
+<h2 id="seoH2a">Calculadoras de saúde grátis, com fórmulas reconhecidas</h2>
+<p id="seoPa">O BambuSaúde reúne as calculadoras de saúde mais procuradas em um só lugar, sem cadastro e sem custo: calculadora de IMC online grátis com a classificação da Organização Mundial da Saúde (OMS) e a faixa de peso saudável para a sua altura; calculadora de calorias que mostra quantas calorias você deve comer por dia para perder, manter ou ganhar peso, com taxa metabólica basal (TMB), gasto diário total e divisão de macros (proteínas, carboidratos e gorduras); calculadora de quantos litros de água beber por dia conforme o peso e a atividade; ciclo do sono para descobrir que horas dormir ou acordar em ciclos completos de 90 minutos; frequência cardíaca alvo e zonas de treino por idade; peso ideal e percentual de gordura estimado pelo método da Marinha dos EUA; calculadora de gravidez com data provável do parto, semanas de gestação e trimestre; e conversor de glicemia e colesterol entre mg/dL e mmol/L, com classificação da pressão arterial.</p>
+<p id="seoPb">Cada ferramenta cita a fórmula que usa, como a equação de Mifflin-St Jeor para calorias e a regra de Naegele para a data do parto. Os cálculos acontecem no seu navegador e os dados que você digita não são enviados para nenhum servidor. Os resultados são estimativas educacionais: eles ajudam a entender números do dia a dia, mas não substituem a avaliação de um médico.</p>
+<h2 id="seoH2b">Perguntas frequentes</h2>
+<div id="faqList">
+<details><summary>Qual é o IMC ideal?</summary><p>Pela classificação da OMS, o IMC considerado saudável fica entre 18,5 e 24,9. Abaixo de 18,5 é baixo peso; de 25 a 29,9, sobrepeso; e a partir de 30, obesidade. O IMC é uma triagem geral e não distingue massa muscular de gordura.</p></details>
+<details><summary>Quantas calorias devo comer por dia?</summary><p>Depende da sua taxa metabólica basal (TMB) e do nível de atividade. A calculadora usa a equação de Mifflin-St Jeor para estimar a TMB e multiplica pelo fator de atividade para chegar ao gasto diário total; para perder peso, costuma-se reduzir cerca de 500 kcal desse total.</p></details>
+<details><summary>Quantos litros de água devo beber por dia?</summary><p>Uma referência comum é cerca de 35 ml por quilo de peso corporal por dia, ajustando para cima em dias de exercício ou calor. Para uma pessoa de 70 kg, isso dá aproximadamente 2,45 litros por dia.</p></details>
+<details><summary>Que horas devo dormir para acordar bem?</summary><p>O sono acontece em ciclos de cerca de 90 minutos. Acordar no fim de um ciclo tende a ser mais fácil do que no meio dele, então vale contar ciclos completos a partir da hora de dormir, somando uns 14 minutos para pegar no sono.</p></details>
+<details><summary>Como calcular a data provável do parto?</summary><p>Pela regra de Naegele, soma-se 280 dias (40 semanas) ao primeiro dia da última menstruação. É uma estimativa: apenas uma minoria dos bebês nasce exatamente nessa data, e o acompanhamento pré-natal confirma a idade gestacional.</p></details>
+<details><summary>As calculadoras do BambuSaúde substituem um médico?</summary><p>Não. Os resultados são estimativas educacionais baseadas em fórmulas gerais citadas em cada ferramenta. Diagnóstico e tratamento só com um profissional de saúde.</p></details>
+</div>
+</article>
+</section>
+
+<section id="toolView" class="tool-view" hidden>
+<button class="back-btn" id="backBtn">← Todas as ferramentas</button>
+<h2 id="toolTitle"></h2>
+<p class="sub" id="toolSub"></p>
+<div id="toolBody"></div>
+</section>
+</main>
+
+<div class="ad-slot" id="adSlot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
+<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+
+<footer>
+<div class="fam-title">🎋 <span id="footerFam">Família Bambu</span></div>
+<nav id="familyNav" aria-label="Família Bambu"></nav>
+<div class="foot-disc" id="footerDisc">Estimativas educacionais com fórmulas públicas citadas em cada ferramenta. Não é diagnóstico nem prescrição: em caso de dúvida ou sintoma, procure um profissional de saúde.</div>
+<div id="footerText">BambuSaúde · calculadoras de saúde grátis, direto no navegador.</div>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s);};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+function L(pt,en,es){return {pt:pt,en:en,es:es};}
+var LANG="pt";
+try{var q=new URLSearchParams(location.search).get("lang");var savedLang=localStorage.getItem("bambusaude-lang");
+if(q&&["pt","en","es"].indexOf(q)>=0)LANG=q;
+else if(savedLang&&["pt","en","es"].indexOf(savedLang)>=0)LANG=savedLang;
+else{var nl=(navigator.language||"en").toLowerCase();LANG=nl.indexOf("pt")===0?"pt":(nl.indexOf("es")===0?"es":"en");}}catch(e){}
+function t(o){return o[LANG]||o.en;}
+function locale(){return LANG==="pt"?"pt-BR":(LANG==="es"?"es-ES":"en-US");}
+function fmt(n,dec){if(n==null||!isFinite(n))return "—";return n.toLocaleString(locale(),{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
+function parseNum(v){if(v==null)return NaN;var s=String(v).trim().replace(/\s/g,"");if(s.indexOf(",")>=0&&s.indexOf(".")>=0)s=s.replace(/\./g,"").replace(",",".");else s=s.replace(",",".");var n=parseFloat(s);return isFinite(n)?n:NaN;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove("show");},2200);}
+
+/*PURE*/
+function bmiCalc(weightKg,heightCm){var h=heightCm/100;return weightKg/(h*h);}
+function bmiClass(bmi){if(bmi<18.5)return 0;if(bmi<25)return 1;if(bmi<30)return 2;if(bmi<35)return 3;if(bmi<40)return 4;return 5;}
+function healthyRange(heightCm){var h=heightCm/100;return [18.5*h*h,24.9*h*h];}
+function bmrMifflin(sex,weightKg,heightCm,age){var base=10*weightKg+6.25*heightCm-5*age;return sex==="m"?base+5:base-161;}
+var ACTIVITY_FACTORS=[1.2,1.375,1.55,1.725,1.9];
+function waterMl(weightKg,activityIdx,hot){var ml=weightKg*35;ml+=[0,250,500,750,1000][activityIdx]||0;if(hot)ml+=500;return ml;}
+function sleepOptions(targetMin,mode){var out=[];for(var cycles=6;cycles>=3;cycles--){var dur=cycles*90+14;var time=mode==="wake"?targetMin-dur:targetMin+dur;out.push({cycles:cycles,hours:cycles*1.5,minutes:((time%1440)+1440)%1440});}return out;}
+function hrMaxTanaka(age){return 208-0.7*age;}
+function hrZones(age,resting){var max=hrMaxTanaka(age);var bands=[[0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1.0]];
+return bands.map(function(b){if(resting>0){var res=max-resting;return [Math.round(resting+res*b[0]),Math.round(resting+res*b[1])];}return [Math.round(max*b[0]),Math.round(max*b[1])];});}
+function idealWeights(sex,heightCm){var over=(heightCm-152.4)/2.54;var m=sex==="m";
+return {devine:(m?50:45.5)+2.3*over,robinson:(m?52:49)+1.9*over,miller:(m?56.2:53.1)+1.36*over,hamwi:(m?48:45.5)+2.7*over};}
+function navyBodyFat(sex,heightCm,neckCm,waistCm,hipCm){var log10=function(x){return Math.log(x)/Math.LN10;};
+if(sex==="m")return 495/(1.0324-0.19077*log10(waistCm-neckCm)+0.15456*log10(heightCm))-450;
+return 495/(1.29579-0.35004*log10(waistCm+hipCm-neckCm)+0.22100*log10(heightCm))-450;}
+function pregnancyCalc(lmpDate,today){var due=new Date(lmpDate.getTime()+280*86400000);
+var days=Math.floor((today-lmpDate)/86400000);
+return {due:due,days:days,weeks:Math.floor(days/7),extraDays:days%7,
+trimester:days<98?1:(days<196?2:3),progress:Math.min(100,Math.max(0,days/280*100))};}
+function glucoseToMmol(mgdl){return mgdl/18.016;}
+function glucoseToMgdl(mmol){return mmol*18.016;}
+function cholToMmol(mgdl){return mgdl/38.67;}
+function cholToMgdl(mmol){return mmol*38.67;}
+function bpClass(sys,dia){if(sys>=180||dia>=120)return 4;if(sys>=140||dia>=90)return 3;if(sys>=130||dia>=80)return 2;if(sys>=120)return 1;return 0;}
+/*ENDPURE*/
+
+var UI={
+family:L("Família Bambu","Bambu Family","Familia Bambu"),
+heroTitle:L('Calculadoras de <span class="hl">saúde</span>, grátis e sem login','<span class="hl">Health</span> calculators, free and no sign-up','Calculadoras de <span class="hl">salud</span>, gratis y sin registro'),
+heroSub:L("IMC, calorias, sono, água, frequência cardíaca e mais, com fórmulas reconhecidas. Tudo calculado no seu navegador: nada sai do seu aparelho.","BMI, calories, sleep, water, heart rate and more, with recognized formulas. Everything is calculated in your browser: nothing leaves your device.","IMC, calorías, sueño, agua, frecuencia cardíaca y más, con fórmulas reconocidas. Todo se calcula en tu navegador: nada sale de tu dispositivo."),
+search:L("Buscar ferramenta…","Search tools…","Buscar herramienta…"),
+disclaimer:L("<b>Aviso:</b> os resultados são estimativas baseadas em fórmulas gerais e não substituem a avaliação de um médico ou outro profissional de saúde.","<b>Notice:</b> results are estimates based on general formulas and do not replace evaluation by a doctor or other health professional.","<b>Aviso:</b> los resultados son estimaciones basadas en fórmulas generales y no sustituyen la evaluación de un médico u otro profesional de la salud."),
+all:L("Todas","All","Todas"),
+back:L("← Todas as ferramentas","← All tools","← Todas las herramientas"),
+history:L("Resultados salvos","Saved results","Resultados guardados"),
+historyClear:L("Limpar histórico","Clear history","Borrar historial"),
+saveResult:L("Salvar resultado","Save result","Guardar resultado"),
+saved:L("Resultado salvo no histórico ✓","Result saved to history ✓","Resultado guardado en el historial ✓"),
+fill:L("Preencha os campos para ver o resultado.","Fill in the fields to see the result.","Completa los campos para ver el resultado."),
+male:L("Homem","Male","Hombre"),female:L("Mulher","Female","Mujer"),
+sex:L("Sexo","Sex","Sexo"),age:L("Idade (anos)","Age (years)","Edad (años)"),
+weight:L("Peso (kg)","Weight (kg)","Peso (kg)"),height:L("Altura (cm)","Height (cm)","Altura (cm)"),
+activity:L("Nível de atividade","Activity level","Nivel de actividad"),
+actLevels:[L("Sedentário (pouco ou nenhum exercício)","Sedentary (little or no exercise)","Sedentario (poco o ningún ejercicio)"),
+L("Leve (exercício 1–3x/semana)","Light (exercise 1–3x/week)","Ligero (ejercicio 1–3x/semana)"),
+L("Moderado (exercício 3–5x/semana)","Moderate (exercise 3–5x/week)","Moderado (ejercicio 3–5x/semana)"),
+L("Ativo (exercício 6–7x/semana)","Active (exercise 6–7x/week)","Activo (ejercicio 6–7x/semana)"),
+L("Muito ativo (treino pesado diário)","Very active (hard daily training)","Muy activo (entrenamiento intenso diario)")],
+seoH2a:L("Calculadoras de saúde grátis, com fórmulas reconhecidas","Free health calculators with recognized formulas","Calculadoras de salud gratis, con fórmulas reconocidas"),
+seoPa:L("O BambuSaúde reúne as calculadoras de saúde mais procuradas em um só lugar, sem cadastro e sem custo: calculadora de IMC online grátis com a classificação da Organização Mundial da Saúde (OMS) e a faixa de peso saudável para a sua altura; calculadora de calorias que mostra quantas calorias você deve comer por dia para perder, manter ou ganhar peso, com taxa metabólica basal (TMB), gasto diário total e divisão de macros (proteínas, carboidratos e gorduras); calculadora de quantos litros de água beber por dia conforme o peso e a atividade; ciclo do sono para descobrir que horas dormir ou acordar em ciclos completos de 90 minutos; frequência cardíaca alvo e zonas de treino por idade; peso ideal e percentual de gordura estimado pelo método da Marinha dos EUA; calculadora de gravidez com data provável do parto, semanas de gestação e trimestre; e conversor de glicemia e colesterol entre mg/dL e mmol/L, com classificação da pressão arterial.",
+"BambuSaúde brings the most searched health calculators together in one place, free and with no sign-up: an online BMI calculator with the World Health Organization (WHO) classification and the healthy weight range for your height; a calorie calculator showing how many calories you should eat per day to lose, maintain or gain weight, with basal metabolic rate (BMR), total daily expenditure and macro split (protein, carbs and fat); a water intake calculator for how many liters to drink per day based on weight and activity; a sleep cycle calculator to find when to sleep or wake up in complete 90-minute cycles; target heart rate and training zones by age; ideal weight and body fat percentage estimated with the US Navy method; a pregnancy calculator with due date, gestational weeks and trimester; and a glucose and cholesterol converter between mg/dL and mmol/L, with blood pressure classification.",
+"BambuSaúde reúne las calculadoras de salud más buscadas en un solo lugar, gratis y sin registro: calculadora de IMC online con la clasificación de la Organización Mundial de la Salud (OMS) y el rango de peso saludable para tu altura; calculadora de calorías que muestra cuántas calorías comer por día para perder, mantener o ganar peso, con tasa metabólica basal (TMB), gasto diario total y división de macros (proteínas, carbohidratos y grasas); calculadora de cuántos litros de agua beber por día según peso y actividad; ciclo del sueño para saber a qué hora dormir o despertar en ciclos completos de 90 minutos; frecuencia cardíaca objetivo y zonas de entrenamiento por edad; peso ideal y porcentaje de grasa estimado con el método de la Marina de EE. UU.; calculadora de embarazo con fecha probable de parto, semanas de gestación y trimestre; y conversor de glucemia y colesterol entre mg/dL y mmol/L, con clasificación de la presión arterial."),
+seoPb:L("Cada ferramenta cita a fórmula que usa, como a equação de Mifflin-St Jeor para calorias e a regra de Naegele para a data do parto. Os cálculos acontecem no seu navegador e os dados que você digita não são enviados para nenhum servidor. Os resultados são estimativas educacionais: eles ajudam a entender números do dia a dia, mas não substituem a avaliação de um médico.",
+"Each tool cites the formula it uses, such as the Mifflin-St Jeor equation for calories and Naegele's rule for the due date. Calculations happen in your browser and the data you type is not sent to any server. Results are educational estimates: they help you understand everyday numbers, but they do not replace a doctor's evaluation.",
+"Cada herramienta cita la fórmula que usa, como la ecuación de Mifflin-St Jeor para calorías y la regla de Naegele para la fecha de parto. Los cálculos ocurren en tu navegador y los datos que escribes no se envían a ningún servidor. Los resultados son estimaciones educativas: ayudan a entender números cotidianos, pero no sustituyen la evaluación de un médico."),
+seoH2b:L("Perguntas frequentes","Frequently asked questions","Preguntas frecuentes"),
+footer:L("BambuSaúde · calculadoras de saúde grátis, direto no navegador.","BambuSaúde · free health calculators, right in your browser.","BambuSaúde · calculadoras de salud gratis, directo en el navegador."),
+footerDisc:L("Estimativas educacionais com fórmulas públicas citadas em cada ferramenta. Não é diagnóstico nem prescrição: em caso de dúvida ou sintoma, procure um profissional de saúde.","Educational estimates using the public formulas cited in each tool. Not a diagnosis or prescription: if in doubt or symptomatic, see a health professional.","Estimaciones educativas con las fórmulas públicas citadas en cada herramienta. No es diagnóstico ni prescripción: ante dudas o síntomas, consulta a un profesional de la salud.")
+};
+var FAQ=[
+[L("Qual é o IMC ideal?","What is the ideal BMI?","¿Cuál es el IMC ideal?"),
+ L("Pela classificação da OMS, o IMC considerado saudável fica entre 18,5 e 24,9. Abaixo de 18,5 é baixo peso; de 25 a 29,9, sobrepeso; e a partir de 30, obesidade. O IMC é uma triagem geral e não distingue massa muscular de gordura.",
+   "Under the WHO classification, a healthy BMI is between 18.5 and 24.9. Below 18.5 is underweight; 25 to 29.9 is overweight; and 30 or above is obesity. BMI is a general screening measure and does not distinguish muscle from fat.",
+   "Según la clasificación de la OMS, el IMC saludable está entre 18,5 y 24,9. Por debajo de 18,5 es bajo peso; de 25 a 29,9, sobrepeso; y desde 30, obesidad. El IMC es una medida general y no distingue masa muscular de grasa.")],
+[L("Quantas calorias devo comer por dia?","How many calories should I eat per day?","¿Cuántas calorías debo comer por día?"),
+ L("Depende da sua taxa metabólica basal (TMB) e do nível de atividade. A calculadora usa a equação de Mifflin-St Jeor para estimar a TMB e multiplica pelo fator de atividade para chegar ao gasto diário total; para perder peso, costuma-se reduzir cerca de 500 kcal desse total.",
+   "It depends on your basal metabolic rate (BMR) and activity level. The calculator uses the Mifflin-St Jeor equation to estimate BMR and multiplies by an activity factor to get total daily expenditure; to lose weight, people typically subtract about 500 kcal from that total.",
+   "Depende de tu tasa metabólica basal (TMB) y del nivel de actividad. La calculadora usa la ecuación de Mifflin-St Jeor para estimar la TMB y multiplica por el factor de actividad para obtener el gasto diario total; para perder peso se suelen restar unas 500 kcal de ese total.")],
+[L("Quantos litros de água devo beber por dia?","How many liters of water should I drink per day?","¿Cuántos litros de agua debo beber por día?"),
+ L("Uma referência comum é cerca de 35 ml por quilo de peso corporal por dia, ajustando para cima em dias de exercício ou calor. Para uma pessoa de 70 kg, isso dá aproximadamente 2,45 litros por dia.",
+   "A common reference is about 35 ml per kilogram of body weight per day, adjusted up on exercise or hot days. For a 70 kg person, that is roughly 2.45 liters per day.",
+   "Una referencia común es unos 35 ml por kilo de peso corporal al día, ajustando al alza en días de ejercicio o calor. Para una persona de 70 kg, eso da aproximadamente 2,45 litros por día.")],
+[L("Que horas devo dormir para acordar bem?","What time should I go to sleep to wake up well?","¿A qué hora debo dormir para despertar bien?"),
+ L("O sono acontece em ciclos de cerca de 90 minutos. Acordar no fim de um ciclo tende a ser mais fácil do que no meio dele, então vale contar ciclos completos a partir da hora de dormir, somando uns 14 minutos para pegar no sono.",
+   "Sleep happens in cycles of about 90 minutes. Waking at the end of a cycle tends to be easier than in the middle of one, so count complete cycles from bedtime, adding about 14 minutes to fall asleep.",
+   "El sueño ocurre en ciclos de unos 90 minutos. Despertar al final de un ciclo suele ser más fácil que en medio, así que cuenta ciclos completos desde la hora de dormir, sumando unos 14 minutos para conciliar el sueño.")],
+[L("Como calcular a data provável do parto?","How is the due date calculated?","¿Cómo se calcula la fecha probable de parto?"),
+ L("Pela regra de Naegele, soma-se 280 dias (40 semanas) ao primeiro dia da última menstruação. É uma estimativa: apenas uma minoria dos bebês nasce exatamente nessa data, e o acompanhamento pré-natal confirma a idade gestacional.",
+   "By Naegele's rule, add 280 days (40 weeks) to the first day of the last menstrual period. It is an estimate: only a minority of babies are born exactly on that date, and prenatal care confirms gestational age.",
+   "Por la regla de Naegele, se suman 280 días (40 semanas) al primer día de la última menstruación. Es una estimación: solo una minoría de bebés nace exactamente en esa fecha, y el control prenatal confirma la edad gestacional.")],
+[L("As calculadoras do BambuSaúde substituem um médico?","Do BambuSaúde calculators replace a doctor?","¿Las calculadoras de BambuSaúde sustituyen a un médico?"),
+ L("Não. Os resultados são estimativas educacionais baseadas em fórmulas gerais citadas em cada ferramenta. Diagnóstico e tratamento só com um profissional de saúde.",
+   "No. Results are educational estimates based on the general formulas cited in each tool. Diagnosis and treatment require a health professional.",
+   "No. Los resultados son estimaciones educativas basadas en las fórmulas generales citadas en cada herramienta. El diagnóstico y el tratamiento requieren un profesional de la salud.")]
+];
+var CATS={body:L("Corpo e peso","Body & weight","Cuerpo y peso"),energy:L("Energia e sono","Energy & sleep","Energía y sueño"),heart:L("Coração e exames","Heart & labs","Corazón y análisis")};
+var FAMILY=[["Portal","https://mariobignami.github.io/"],["BambuPDF","https://mariobignami.github.io/bambupdf/"],["BambuVídeo","https://mariobignami.github.io/bambu-video/"],["BambuÁudio","https://mariobignami.github.io/bambu-audio/"],["BambuFoto","https://mariobignami.github.io/bambu-foto/"],["BambuQR","https://mariobignami.github.io/bambu-qr/"],["BambuCurrículo","https://mariobignami.github.io/bambu-curriculo/"],["BambuCalc","https://mariobignami.github.io/bambu-calc/"],["BambuDev","https://mariobignami.github.io/bambu-dev/"],["BambuNegócio","https://mariobignami.github.io/bambu-negocio/"],["BambuTexto","https://mariobignami.github.io/bambu-texto/"],["BambuMoeda","https://mariobignami.github.io/bambu-moeda/"],["BambuFesta","https://mariobignami.github.io/bambu-festa/"],["BambuSaúde","https://mariobignami.github.io/bambu-saude/"],["BambuMeme","https://mariobignami.github.io/bambu-meme/"],["FipeFácil","https://mariobignami.github.io/fipefacil/"]];
+
+function fieldHTML(id,label,attrs){return '<div class="field"><label for="'+id+'">'+esc(label)+'</label><input id="'+id+'" '+(attrs||"")+'></div>';}
+function numField(id,label,placeholder){return fieldHTML(id,label,'type="text" inputmode="decimal" autocomplete="off" placeholder="'+esc(placeholder||"")+'"');}
+function segHTML(id,label,options){var h='<div class="field"><label>'+esc(label)+'</label><div class="seg" id="'+id+'" role="group">';
+options.forEach(function(o,i){h+='<button type="button" data-val="'+esc(o[0])+'" aria-pressed="'+(i===0?"true":"false")+'">'+esc(o[1])+'</button>';});
+return h+"</div></div>";}
+function segVal(root,id){var b=$("#"+id+' button[aria-pressed="true"]',root);return b?b.dataset.val:null;}
+function wireSeg(root,id,onchange){$$("#"+id+" button",root).forEach(function(b){b.addEventListener("click",function(){
+$$("#"+id+" button",root).forEach(function(x){x.setAttribute("aria-pressed","false");});
+b.setAttribute("aria-pressed","true");onchange();});});}
+function activitySelectHTML(id){var h='<div class="field"><label for="'+id+'">'+esc(t(UI.activity))+'</label><select id="'+id+'">';
+UI.actLevels.forEach(function(o,i){h+='<option value="'+i+'"'+(i===2?" selected":"")+">"+esc(t(o))+"</option>";});
+return h+"</select></div>";}
+function statHTML(value,label,cls){return '<div class="stat"><b'+(cls?' class="'+cls+'"':"")+">"+esc(value)+"</b><span>"+esc(label)+"</span></div>";}
+function saveBtnHTML(){return '<div class="btn-row"><button class="btn primary" id="saveBtn" disabled>'+esc(t(UI.saveResult))+"</button></div>";}
+function wireSave(root,toolName,getSummary){var btn=$("#saveBtn",root);if(!btn)return;
+btn.addEventListener("click",function(){var s=getSummary();if(!s)return;addHistory(toolName,s);toast(t(UI.saved));});}
+function setSaveEnabled(root,on){var btn=$("#saveBtn",root);if(btn)btn.disabled=!on;}
+
+function loadHistory(){try{return JSON.parse(localStorage.getItem("bambusaude-history")||"[]");}catch(e){return [];}}
+function addHistory(tool,summary){var h=loadHistory();h.unshift({tool:tool,summary:summary,when:Date.now()});h=h.slice(0,20);
+try{localStorage.setItem("bambusaude-history",JSON.stringify(h));}catch(e){}renderHistory();}
+function renderHistory(){var h=loadHistory();var box=$("#historyBox");
+if(!h.length){box.hidden=true;return;}
+box.hidden=false;$("#historyTitle").textContent=t(UI.history);$("#historyClear").textContent=t(UI.historyClear);
+$("#historyList").innerHTML=h.map(function(item){
+var d=new Date(item.when).toLocaleDateString(locale(),{day:"2-digit",month:"short"})+" "+new Date(item.when).toLocaleTimeString(locale(),{hour:"2-digit",minute:"2-digit"});
+return '<div class="hist-item"><div><b>'+esc(item.tool)+"</b> · "+esc(item.summary)+'</div><div class="when">'+esc(d)+"</div></div>";}).join("");}
+
+var ICONS={
+imc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v3M5 21h14M12 6v15M5 9l-2 6a3.5 3.5 0 0 0 4 0L5 9zm14 0l-2 6a3.5 3.5 0 0 0 4 0l-2-6z"/></svg>',
+cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3-3 4.5-3 8a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C14.5 6 13.5 4.5 12 3z"/><path d="M9 21h6"/></svg>',
+water:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg>',
+sleep:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>',
+heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/><polyline points="6,12 9.5,12 11,9.5 13,14.5 14.5,12 18,12"/></svg>',
+body:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="5" r="2.4"/><path d="M12 8v6M6 11h12M12 14l-3 7M12 14l3 7"/></svg>',
+preg:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="4.5" r="2.2"/><path d="M13 8c-2.5.5-4 2.5-4 5 0 1.8 1 3.2 2.5 4L10 21M13 8c2 .3 3.5 2 3.5 4.5 0 2.3-1.8 4-4 4"/></svg>',
+lab:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M11 3v6l-5 9a2.4 2.4 0 0 0 2.1 3.6h7.8A2.4 2.4 0 0 0 18 18l-5-9V3"/><path d="M8.5 15h7"/></svg>'};
+
+var TOOLS=[
+{id:"imc",cat:"body",icon:"imc",
+name:L("Calculadora de IMC","BMI Calculator","Calculadora de IMC"),
+desc:L("Índice de massa corporal com classificação da OMS e faixa de peso saudável.","Body mass index with WHO classification and healthy weight range.","Índice de masa corporal con clasificación de la OMS y rango de peso saludable."),
+render:function(root){
+var S={classes:[L("Baixo peso","Underweight","Bajo peso"),L("Peso saudável","Healthy weight","Peso saludable"),L("Sobrepeso","Overweight","Sobrepeso"),L("Obesidade grau I","Obesity class I","Obesidad grado I"),L("Obesidade grau II","Obesity class II","Obesidad grado II"),L("Obesidade grau III","Obesity class III","Obesidad grado III")],
+yourBmi:L("Seu IMC","Your BMI","Tu IMC"),classification:L("Classificação (OMS)","Classification (WHO)","Clasificación (OMS)"),
+healthy:L("Faixa saudável p/ sua altura","Healthy range for your height","Rango saludable para tu altura"),
+diff:L("Diferença para a faixa saudável","Difference from healthy range","Diferencia del rango saludable"),
+inside:L("Você está dentro da faixa saudável para a sua altura.","You are within the healthy range for your height.","Estás dentro del rango saludable para tu altura."),
+above:L("acima do limite superior da faixa saudável.","above the upper limit of the healthy range.","por encima del límite superior del rango saludable."),
+below:L("abaixo do limite inferior da faixa saudável.","below the lower limit of the healthy range.","por debajo del límite inferior del rango saludable."),
+source:L("Fórmula: IMC = peso (kg) ÷ altura² (m). Classificação da Organização Mundial da Saúde (OMS). O IMC não distingue massa muscular de gordura e não vale para gestantes e atletas de alto rendimento.",
+"Formula: BMI = weight (kg) ÷ height² (m). Classification by the World Health Organization (WHO). BMI does not distinguish muscle from fat and does not apply to pregnant people or elite athletes.",
+"Fórmula: IMC = peso (kg) ÷ altura² (m). Clasificación de la Organización Mundial de la Salud (OMS). El IMC no distingue masa muscular de grasa y no aplica a embarazadas ni atletas de élite.")};
+root.innerHTML='<div class="panel"><div class="opts">'+numField("fWeight",t(UI.weight),"70")+numField("fHeight",t(UI.height),"170")+"</div></div>"+
+'<div class="panel" id="resultPanel"><p class="empty-note">'+esc(t(UI.fill))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function calc(){var w=parseNum($("#fWeight",root).value),h=parseNum($("#fHeight",root).value);
+var panel=$("#resultPanel",root);
+if(!(w>20&&w<400&&h>80&&h<250)){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var bmi=bmiCalc(w,h),cls=bmiClass(bmi),range=healthyRange(h);
+var diffTxt,diffVal;
+if(w>range[1]){diffVal="+"+fmt(w-range[1],1)+" kg";diffTxt=fmt(w-range[1],1)+" kg "+t(S.above);}
+else if(w<range[0]){diffVal="−"+fmt(range[0]-w,1)+" kg";diffTxt=fmt(range[0]-w,1)+" kg "+t(S.below);}
+else{diffVal="✓";diffTxt=t(S.inside);}
+var pct=Math.min(98,Math.max(2,(bmi-14)/(40-14)*100));
+panel.innerHTML='<div class="stats">'+statHTML(fmt(bmi,1),t(S.yourBmi))+statHTML(t(S.classes[cls]),t(S.classification))+
+statHTML(fmt(range[0],1)+"–"+fmt(range[1],1)+" kg",t(S.healthy))+statHTML(diffVal,t(S.diff))+"</div>"+
+'<div class="scale"><div class="scale-bar"><div class="scale-marker" style="left:'+pct+'%"></div></div>'+
+'<div class="scale-labels"><span>14</span><span>18,5</span><span>25</span><span>30</span><span>35</span><span>40</span></div></div>'+
+'<p class="result-note">'+esc(diffTxt)+"</p>"+
+'<p class="source-note">'+esc(t(S.source))+"</p>";
+summary=t(S.yourBmi)+" "+fmt(bmi,1)+" ("+t(S.classes[cls])+")";setSaveEnabled(root,true);}
+$$("input",root).forEach(function(i){i.addEventListener("input",calc);});
+wireSave(root,t(this.name),function(){return summary;});}},
+
+{id:"calorias",cat:"energy",icon:"cal",
+name:L("Calorias e macros por dia","Calories & macros per day","Calorías y macros por día"),
+desc:L("TMB e gasto diário (Mifflin-St Jeor) com meta para perder, manter ou ganhar peso.","BMR and daily expenditure (Mifflin-St Jeor) with goals to lose, maintain or gain weight.","TMB y gasto diario (Mifflin-St Jeor) con meta para perder, mantener o ganar peso."),
+render:function(root){
+var S={goal:L("Objetivo","Goal","Objetivo"),lose:L("Perder peso","Lose weight","Perder peso"),maintain:L("Manter","Maintain","Mantener"),gain:L("Ganhar peso","Gain weight","Ganar peso"),
+bmr:L("TMB (repouso)","BMR (at rest)","TMB (reposo)"),tdee:L("Gasto diário total","Total daily expenditure","Gasto diario total"),
+target:L("Meta de calorias/dia","Calorie target/day","Meta de calorías/día"),
+protein:L("Proteínas","Protein","Proteínas"),carbs:L("Carboidratos","Carbs","Carbohidratos"),fat:L("Gorduras","Fat","Grasas"),
+noteLose:L("Déficit de ~500 kcal/dia, ritmo comum de ~0,5 kg por semana. Não coma abaixo da sua TMB sem orientação profissional.",
+"A deficit of ~500 kcal/day, a common pace of ~0.5 kg per week. Do not eat below your BMR without professional guidance.",
+"Déficit de ~500 kcal/día, ritmo común de ~0,5 kg por semana. No comas por debajo de tu TMB sin orientación profesional."),
+noteGain:L("Superávit de ~300 kcal/dia para ganho gradual, combinando com treino de força.",
+"A surplus of ~300 kcal/day for gradual gain, combined with strength training.",
+"Superávit de ~300 kcal/día para ganancia gradual, combinado con entrenamiento de fuerza."),
+noteMaintain:L("Comendo perto do gasto diário total, o peso tende a se manter.",
+"Eating close to your total daily expenditure tends to maintain weight.",
+"Comiendo cerca del gasto diario total, el peso tiende a mantenerse."),
+source:L("Fórmula: equação de Mifflin-St Jeor (1990) para a TMB, multiplicada pelo fator de atividade. Macros na divisão 30% proteínas, 40% carboidratos e 30% gorduras.",
+"Formula: Mifflin-St Jeor equation (1990) for BMR, multiplied by the activity factor. Macros split 30% protein, 40% carbs and 30% fat.",
+"Fórmula: ecuación de Mifflin-St Jeor (1990) para la TMB, multiplicada por el factor de actividad. Macros en división 30% proteínas, 40% carbohidratos y 30% grasas.")};
+root.innerHTML='<div class="panel"><div class="opts">'+
+segHTML("fSex",t(UI.sex),[["m",t(UI.male)],["f",t(UI.female)]])+
+numField("fAge",t(UI.age),"30")+numField("fWeight",t(UI.weight),"70")+numField("fHeight",t(UI.height),"170")+
+activitySelectHTML("fActivity")+
+segHTML("fGoal",t(S.goal),[["lose",t(S.lose)],["maintain",t(S.maintain)],["gain",t(S.gain)]])+
+"</div></div>"+'<div class="panel" id="resultPanel"><p class="empty-note">'+esc(t(UI.fill))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function calc(){var sex=segVal(root,"fSex"),goal=segVal(root,"fGoal");
+var age=parseNum($("#fAge",root).value),w=parseNum($("#fWeight",root).value),h=parseNum($("#fHeight",root).value);
+var act=parseInt($("#fActivity",root).value,10);var panel=$("#resultPanel",root);
+if(!(age>=10&&age<=100&&w>20&&w<400&&h>80&&h<250)){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var bmr=bmrMifflin(sex,w,h,age),tdee=bmr*ACTIVITY_FACTORS[act];
+var target=goal==="lose"?Math.max(bmr,tdee-500):(goal==="gain"?tdee+300:tdee);
+var prot=target*0.30/4,carb=target*0.40/4,fat=target*0.30/9;
+var note=goal==="lose"?S.noteLose:(goal==="gain"?S.noteGain:S.noteMaintain);
+panel.innerHTML='<div class="stats">'+statHTML(fmt(bmr)+" kcal",t(S.bmr))+statHTML(fmt(tdee)+" kcal",t(S.tdee))+
+statHTML(fmt(target)+" kcal",t(S.target),"heart")+"</div>"+
+'<div class="macro-bar"><div style="width:30%;background:var(--heart)"></div><div style="width:40%;background:var(--warn)"></div><div style="width:30%;background:var(--accent)"></div></div>'+
+'<div class="macro-legend"><span>● '+esc(t(S.protein))+": <b>"+fmt(prot)+" g</b></span><span>● "+esc(t(S.carbs))+": <b>"+fmt(carb)+" g</b></span><span>● "+esc(t(S.fat))+": <b>"+fmt(fat)+" g</b></span></div>"+
+'<p class="result-note">'+esc(t(note))+"</p>"+
+'<p class="source-note">'+esc(t(S.source))+"</p>";
+summary=fmt(target)+" kcal/"+(LANG==="en"?"day":LANG==="es"?"día":"dia")+" · TMB "+fmt(bmr)+" kcal";setSaveEnabled(root,true);}
+$$("input,select",root).forEach(function(i){i.addEventListener("input",calc);i.addEventListener("change",calc);});
+wireSeg(root,"fSex",calc);wireSeg(root,"fGoal",calc);
+wireSave(root,t(this.name),function(){return summary;});}},
+
+{id:"agua",cat:"energy",icon:"water",
+name:L("Água por dia","Water per day","Agua por día"),
+desc:L("Quantos litros de água beber por dia conforme peso, atividade e calor.","How many liters of water to drink per day based on weight, activity and heat.","Cuántos litros de agua beber por día según peso, actividad y calor."),
+render:function(root){
+var S={hot:L("Clima","Weather","Clima"),normal:L("Normal","Normal","Normal"),hotDay:L("Dia quente","Hot day","Día caluroso"),
+perDay:L("Água por dia","Water per day","Agua por día"),glasses:L("Copos de 250 ml","Glasses of 250 ml","Vasos de 250 ml"),
+bottles:L("Garrafas de 500 ml","500 ml bottles","Botellas de 500 ml"),
+note:L("Espalhe ao longo do dia e ajuste pela sede, cor da urina (amarelo claro é bom sinal) e orientação médica em caso de doença renal ou cardíaca.",
+"Spread it through the day and adjust by thirst, urine color (pale yellow is a good sign) and medical guidance if you have kidney or heart conditions.",
+"Repártela durante el día y ajústala según la sed, el color de la orina (amarillo claro es buena señal) y la orientación médica si tienes enfermedad renal o cardíaca."),
+source:L("Base: ~35 ml por kg de peso corporal, com acréscimo por nível de atividade e +500 ml em dia quente. Referência comum em guias de hidratação; necessidades individuais variam.",
+"Base: ~35 ml per kg of body weight, plus an activity allowance and +500 ml on a hot day. A common hydration-guideline reference; individual needs vary.",
+"Base: ~35 ml por kg de peso corporal, con aumento por nivel de actividad y +500 ml en día caluroso. Referencia común en guías de hidratación; las necesidades individuales varían.")};
+root.innerHTML='<div class="panel"><div class="opts">'+numField("fWeight",t(UI.weight),"70")+
+activitySelectHTML("fActivity")+segHTML("fHot",t(S.hot),[["0",t(S.normal)],["1",t(S.hotDay)]])+
+"</div></div>"+'<div class="panel" id="resultPanel"><p class="empty-note">'+esc(t(UI.fill))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function calc(){var w=parseNum($("#fWeight",root).value);var act=parseInt($("#fActivity",root).value,10);
+var hot=segVal(root,"fHot")==="1";var panel=$("#resultPanel",root);
+if(!(w>20&&w<400)){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var ml=waterMl(w,act,hot);var glasses=Math.round(ml/250);
+var drops="";for(var i=0;i<Math.min(glasses,24);i++)drops+="💧";
+panel.innerHTML='<div class="stats">'+statHTML(fmt(ml/1000,2)+" L",t(S.perDay))+statHTML(fmt(glasses),t(S.glasses))+
+statHTML(fmt(ml/500,1),t(S.bottles))+"</div>"+
+'<div class="glasses" aria-hidden="true">'+drops+"</div>"+
+'<p class="result-note">'+esc(t(S.note))+"</p>"+
+'<p class="source-note">'+esc(t(S.source))+"</p>";
+summary=fmt(ml/1000,2)+" L/"+(LANG==="en"?"day":LANG==="es"?"día":"dia");setSaveEnabled(root,true);}
+$$("input,select",root).forEach(function(i){i.addEventListener("input",calc);i.addEventListener("change",calc);});
+wireSeg(root,"fHot",calc);
+wireSave(root,t(this.name),function(){return summary;});}},
+
+{id:"sono",cat:"energy",icon:"sleep",
+name:L("Ciclo do sono","Sleep cycle","Ciclo del sueño"),
+desc:L("Que horas dormir ou acordar em ciclos completos de 90 minutos.","When to sleep or wake up in complete 90-minute cycles.","A qué hora dormir o despertar en ciclos completos de 90 minutos."),
+render:function(root){
+var S={mode:L("Eu quero…","I want to…","Quiero…"),wakeAt:L("Acordar às","Wake up at","Despertar a las"),sleepNow:L("Dormir às","Go to sleep at","Dormir a las"),
+time:L("Horário","Time","Hora"),now:L("Agora","Now","Ahora"),
+goBed:L("Vá para a cama em um destes horários:","Go to bed at one of these times:","Ve a la cama a una de estas horas:"),
+wakeUp:L("Acorde em um destes horários:","Wake up at one of these times:","Despierta a una de estas horas:"),
+cycles:L("ciclos","cycles","ciclos"),hours:L("h de sono","h of sleep","h de sueño"),
+best:L("recomendado","recommended","recomendado"),
+source:L("Ciclos de sono de ~90 minutos, com ~14 minutos estimados para pegar no sono. Acordar no fim de um ciclo tende a ser mais fácil. Adultos costumam precisar de 7 a 9 horas (5 a 6 ciclos).",
+"Sleep cycles of ~90 minutes, with ~14 minutes estimated to fall asleep. Waking at the end of a cycle tends to be easier. Adults usually need 7 to 9 hours (5 to 6 cycles).",
+"Ciclos de sueño de ~90 minutos, con ~14 minutos estimados para conciliar el sueño. Despertar al final de un ciclo suele ser más fácil. Los adultos suelen necesitar de 7 a 9 horas (5 a 6 ciclos).")};
+root.innerHTML='<div class="panel"><div class="opts">'+
+segHTML("fMode",t(S.mode),[["wake",t(S.wakeAt)],["sleep",t(S.sleepNow)]])+
+fieldHTML("fTime",t(S.time),'type="time" value="07:00"')+
+'<div class="field"><label>&nbsp;</label><button class="btn" id="nowBtn" type="button">'+esc(t(S.now))+"</button></div>"+
+"</div></div>"+'<div class="panel" id="resultPanel"></div>'+saveBtnHTML();
+var summary=null;
+function fmtTime(mins){var h=Math.floor(mins/60),m=mins%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;}
+function calc(){var mode=segVal(root,"fMode");var v=$("#fTime",root).value;var panel=$("#resultPanel",root);
+if(!v){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var parts=v.split(":");var target=parseInt(parts[0],10)*60+parseInt(parts[1],10);
+var opts=sleepOptions(target,mode);
+var html='<p class="result-note" style="margin:0 0 12px"><b>'+esc(t(mode==="wake"?S.goBed:S.wakeUp))+"</b></p><div class=\"times\">";
+opts.forEach(function(o){var best=o.cycles>=5;
+html+='<div class="time-opt'+(best?" best":"")+'"><b>'+fmtTime(o.minutes)+"</b><span>"+o.cycles+" "+esc(t(S.cycles))+" · "+fmt(o.hours,1)+" "+esc(t(S.hours))+(best?" · "+esc(t(S.best)):"")+"</span></div>";});
+html+="</div>"+'<p class="source-note">'+esc(t(S.source))+"</p>";
+panel.innerHTML=html;
+summary=(mode==="wake"?t(S.wakeAt):t(S.sleepNow))+" "+v+" → "+opts.filter(function(o){return o.cycles===6;}).map(function(o){return fmtTime(o.minutes);})[0];
+setSaveEnabled(root,true);}
+$("#fTime",root).addEventListener("input",calc);$("#fTime",root).addEventListener("change",calc);
+wireSeg(root,"fMode",calc);
+$("#nowBtn",root).addEventListener("click",function(){var d=new Date();
+$("#fTime",root).value=(d.getHours()<10?"0":"")+d.getHours()+":"+(d.getMinutes()<10?"0":"")+d.getMinutes();calc();});
+wireSave(root,t(this.name),function(){return summary;});calc();}},
+
+{id:"frequencia",cat:"heart",icon:"heart",
+name:L("Frequência cardíaca alvo","Target heart rate","Frecuencia cardíaca objetivo"),
+desc:L("FC máxima estimada e zonas de treino por idade, com opção Karvonen.","Estimated max HR and training zones by age, with Karvonen option.","FC máxima estimada y zonas de entrenamiento por edad, con opción Karvonen."),
+render:function(root){
+var S={resting:L("FC de repouso (bpm, opcional)","Resting HR (bpm, optional)","FC en reposo (lpm, opcional)"),
+max:L("FC máxima estimada","Estimated max HR","FC máxima estimada"),
+zone:L("Zona","Zone","Zona"),range:L("Faixa (bpm)","Range (bpm)","Rango (lpm)"),use:L("Uso típico","Typical use","Uso típico"),
+zones:[L("Recuperação","Recovery","Recuperación"),L("Queima de gordura","Fat burn","Quema de grasa"),L("Aeróbica","Aerobic","Aeróbica"),L("Limiar / intenso","Threshold / hard","Umbral / intenso"),L("Máxima","Maximum","Máxima")],
+uses:[L("Aquecimento e volta à calma","Warm-up and cool-down","Calentamiento y vuelta a la calma"),
+L("Base aeróbica leve","Light aerobic base","Base aeróbica ligera"),
+L("Condicionamento cardiovascular","Cardiovascular fitness","Condicionamiento cardiovascular"),
+L("Performance e limiar","Performance and threshold","Rendimiento y umbral"),
+L("Esforço máximo, por pouco tempo","Maximum effort, briefly","Esfuerzo máximo, por poco tiempo")],
+karvonen:L("Zonas calculadas pelo método de Karvonen (reserva de FC), usando sua FC de repouso.","Zones calculated with the Karvonen method (heart rate reserve), using your resting HR.","Zonas calculadas con el método de Karvonen (reserva de FC), usando tu FC en reposo."),
+source:L("FC máxima pela fórmula de Tanaka: 208 − 0,7 × idade (mais precisa que 220 − idade em adultos). Zonas em % da FC máxima, ou pela reserva de FC (Karvonen) se informar o repouso. Medicação como betabloqueador altera a FC: fale com seu médico.",
+"Max HR by the Tanaka formula: 208 − 0.7 × age (more accurate than 220 − age in adults). Zones as % of max HR, or by heart rate reserve (Karvonen) if you enter resting HR. Medication such as beta blockers changes HR: talk to your doctor.",
+"FC máxima con la fórmula de Tanaka: 208 − 0,7 × edad (más precisa que 220 − edad en adultos). Zonas en % de la FC máxima, o por reserva de FC (Karvonen) si indicas el reposo. Medicamentos como betabloqueantes alteran la FC: habla con tu médico.")};
+var colors=["#4aa3df","#2fbf71","#e8c547","#e8873a","#e0455a"];
+root.innerHTML='<div class="panel"><div class="opts">'+numField("fAge",t(UI.age),"30")+numField("fResting",t(S.resting),"65")+
+"</div></div>"+'<div class="panel" id="resultPanel"><p class="empty-note">'+esc(t(UI.fill))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function calc(){var age=parseNum($("#fAge",root).value),rest=parseNum($("#fResting",root).value);
+var panel=$("#resultPanel",root);
+if(!(age>=10&&age<=100)){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var useRest=rest>=35&&rest<=110;
+var zones=hrZones(age,useRest?rest:0);
+var html='<div class="stats">'+statHTML(fmt(Math.round(hrMaxTanaka(age)))+" bpm",t(S.max),"heart")+"</div>";
+html+='<table class="zones" style="margin-top:14px"><thead><tr><th>'+esc(t(S.zone))+"</th><th>"+esc(t(S.range))+"</th><th>"+esc(t(S.use))+"</th></tr></thead><tbody>";
+zones.forEach(function(z,i){html+="<tr><td><span class=\"zone-dot\" style=\"background:"+colors[i]+'\"></span>'+(i+1)+" · "+esc(t(S.zones[i]))+" ("+(50+i*10)+"–"+(60+i*10)+"%)</td><td><b>"+z[0]+"–"+z[1]+"</b></td><td>"+esc(t(S.uses[i]))+"</td></tr>";});
+html+="</tbody></table>";
+if(useRest)html+='<p class="result-note">'+esc(t(S.karvonen))+"</p>";
+html+='<p class="source-note">'+esc(t(S.source))+"</p>";
+panel.innerHTML=html;
+summary=t(S.max)+" "+fmt(Math.round(hrMaxTanaka(age)))+" bpm";setSaveEnabled(root,true);}
+$$("input",root).forEach(function(i){i.addEventListener("input",calc);});
+wireSave(root,t(this.name),function(){return summary;});}},
+
+{id:"peso-ideal",cat:"body",icon:"body",
+name:L("Peso ideal e % de gordura","Ideal weight & body fat %","Peso ideal y % de grasa"),
+desc:L("Peso ideal por 4 fórmulas clássicas e gordura corporal pelo método da Marinha.","Ideal weight by 4 classic formulas and body fat by the US Navy method.","Peso ideal con 4 fórmulas clásicas y grasa corporal con el método de la Marina."),
+render:function(root){
+var S={neck:L("Pescoço (cm)","Neck (cm)","Cuello (cm)"),waist:L("Cintura (cm)","Waist (cm)","Cintura (cm)"),hip:L("Quadril (cm)","Hip (cm)","Cadera (cm)"),
+measure:L("Para o % de gordura, meça com fita métrica sem apertar: pescoço abaixo do pomo de Adão, cintura na altura do umbigo e quadril na parte mais larga.",
+"For body fat %, measure with a tape without squeezing: neck below the Adam's apple, waist at navel level and hips at the widest part.",
+"Para el % de grasa, mide con cinta sin apretar: cuello bajo la nuez, cintura a la altura del ombligo y cadera en la parte más ancha."),
+avg:L("Média das fórmulas","Formula average","Promedio de fórmulas"),bf:L("% de gordura estimado","Estimated body fat %","% de grasa estimado"),
+bfClass:L("Leitura aproximada","Approximate reading","Lectura aproximada"),
+classesM:[L("Gordura essencial","Essential fat","Grasa esencial"),L("Atleta","Athlete","Atleta"),L("Em forma","Fitness","En forma"),L("Aceitável","Acceptable","Aceptable"),L("Acima do recomendado","Above recommended","Por encima de lo recomendado")],
+source:L("Peso ideal: fórmulas de Devine (1974), Robinson (1983), Miller (1983) e Hamwi (1964), criadas para dosagem de medicamentos. % de gordura: método da circunferência da Marinha dos EUA (Hodgdon & Beckett). São estimativas, não medem composição corporal de verdade.",
+"Ideal weight: Devine (1974), Robinson (1983), Miller (1983) and Hamwi (1964) formulas, created for drug dosing. Body fat %: US Navy circumference method (Hodgdon & Beckett). These are estimates, not true body-composition measurements.",
+"Peso ideal: fórmulas de Devine (1974), Robinson (1983), Miller (1983) y Hamwi (1964), creadas para dosificación de medicamentos. % de grasa: método de circunferencia de la Marina de EE. UU. (Hodgdon y Beckett). Son estimaciones, no miden la composición corporal real.")};
+root.innerHTML='<div class="panel"><div class="opts">'+
+segHTML("fSex",t(UI.sex),[["m",t(UI.male)],["f",t(UI.female)]])+
+numField("fHeight",t(UI.height),"170")+numField("fNeck",t(S.neck),"38")+numField("fWaist",t(S.waist),"85")+
+'<div class="field" id="hipField" hidden><label for="fHip">'+esc(t(S.hip))+'</label><input id="fHip" type="text" inputmode="decimal" autocomplete="off" placeholder="95"></div>'+
+"</div>"+'<p class="result-note">'+esc(t(S.measure))+"</p></div>"+
+'<div class="panel" id="resultPanel"><p class="empty-note">'+esc(t(UI.fill))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function bfReading(sex,bf){var cuts=sex==="m"?[6,14,18,25]:[14,21,25,32];
+for(var i=0;i<cuts.length;i++)if(bf<cuts[i])return S.classesM[i];return S.classesM[4];}
+function calc(){var sex=segVal(root,"fSex");$("#hipField",root).hidden=sex!=="f";
+var h=parseNum($("#fHeight",root).value),neck=parseNum($("#fNeck",root).value),
+waist=parseNum($("#fWaist",root).value),hip=parseNum($("#fHip",root).value);
+var panel=$("#resultPanel",root);
+if(!(h>120&&h<230)){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var iw=idealWeights(sex,h);var avg=(iw.devine+iw.robinson+iw.miller+iw.hamwi)/4;
+var html='<div class="stats">'+statHTML(fmt(avg,1)+" kg",t(S.avg))+
+statHTML(fmt(iw.devine,1)+" kg","Devine")+statHTML(fmt(iw.robinson,1)+" kg","Robinson")+
+statHTML(fmt(iw.miller,1)+" kg","Miller")+statHTML(fmt(iw.hamwi,1)+" kg","Hamwi")+"</div>";
+var bf=null;
+if(neck>20&&waist>40&&(sex==="m"?waist>neck:(hip>50&&waist+hip>neck))){
+bf=navyBodyFat(sex,h,neck,waist,hip);
+if(isFinite(bf)&&bf>2&&bf<70){
+html+='<div class="stats" style="margin-top:10px">'+statHTML(fmt(bf,1)+"%",t(S.bf),"heart")+
+statHTML(t(bfReading(sex,bf)),t(S.bfClass))+"</div>";}else bf=null;}
+html+='<p class="source-note">'+esc(t(S.source))+"</p>";
+panel.innerHTML=html;
+summary=t(S.avg)+" "+fmt(avg,1)+" kg"+(bf!=null?" · "+fmt(bf,1)+"%":"");setSaveEnabled(root,true);}
+$$("input",root).forEach(function(i){i.addEventListener("input",calc);});
+wireSeg(root,"fSex",calc);
+wireSave(root,t(this.name),function(){return summary;});}},
+
+{id:"gravidez",cat:"body",icon:"preg",
+name:L("Calculadora de gravidez","Pregnancy calculator","Calculadora de embarazo"),
+desc:L("Data provável do parto, semanas de gestação e trimestre pela última menstruação.","Due date, gestational weeks and trimester from the last period.","Fecha probable de parto, semanas de gestación y trimestre desde la última menstruación."),
+render:function(root){
+var S={lmp:L("Primeiro dia da última menstruação","First day of last period","Primer día de la última menstruación"),
+due:L("Data provável do parto","Estimated due date","Fecha probable de parto"),
+age:L("Idade gestacional hoje","Gestational age today","Edad gestacional hoy"),
+weeks:L("semanas","weeks","semanas"),days:L("dias","days","días"),
+trimester:L("Trimestre","Trimester","Trimestre"),
+remaining:L("Faltam","Remaining","Faltan"),
+conception:L("Concepção estimada","Estimated conception","Concepción estimada"),
+invalid:L("Confira a data: ela precisa estar no passado e dentro das últimas 45 semanas.",
+"Check the date: it must be in the past and within the last 45 weeks.",
+"Revisa la fecha: debe estar en el pasado y dentro de las últimas 45 semanas."),
+source:L("Regra de Naegele: data provável do parto = última menstruação + 280 dias (40 semanas), supondo ciclo de 28 dias. É uma estimativa; o pré-natal e o ultrassom confirmam a idade gestacional.",
+"Naegele's rule: due date = last period + 280 days (40 weeks), assuming a 28-day cycle. It is an estimate; prenatal care and ultrasound confirm gestational age.",
+"Regla de Naegele: fecha probable de parto = última menstruación + 280 días (40 semanas), suponiendo un ciclo de 28 días. Es una estimación; el control prenatal y la ecografía confirman la edad gestacional.")};
+root.innerHTML='<div class="panel"><div class="opts">'+fieldHTML("fLmp",t(S.lmp),'type="date"')+
+"</div></div>"+'<div class="panel" id="resultPanel"><p class="empty-note">'+esc(t(UI.fill))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function fmtDate(d){return d.toLocaleDateString(locale(),{day:"2-digit",month:"long",year:"numeric"});}
+function calc(){var v=$("#fLmp",root).value;var panel=$("#resultPanel",root);
+if(!v){panel.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var lmp=new Date(v+"T12:00:00");var today=new Date();today.setHours(12,0,0,0);
+var r=pregnancyCalc(lmp,today);
+if(r.days<0||r.days>315){panel.innerHTML='<p class="empty-note">'+esc(t(S.invalid))+"</p>";summary=null;setSaveEnabled(root,false);return;}
+var remaining=280-r.days;
+var conception=new Date(lmp.getTime()+14*86400000);
+panel.innerHTML='<div class="stats">'+statHTML(fmtDate(r.due),t(S.due),"heart")+
+statHTML(r.weeks+" "+t(S.weeks)+(r.extraDays?" + "+r.extraDays+" "+t(S.days):""),t(S.age))+
+statHTML(r.trimester+"º",t(S.trimester))+
+statHTML(remaining>0?remaining+" "+t(S.days):"—",t(S.remaining))+
+statHTML(fmtDate(conception),t(S.conception))+"</div>"+
+'<div class="progress"><div style="width:'+r.progress+'%"></div></div>'+
+'<p class="result-note"><b>'+fmt(r.progress)+"%</b> · "+r.weeks+" "+esc(t(S.weeks))+" / 40</p>"+
+'<p class="source-note">'+esc(t(S.source))+"</p>";
+summary=t(S.due)+": "+fmtDate(r.due)+" · "+r.weeks+" "+t(S.weeks);setSaveEnabled(root,true);}
+$("#fLmp",root).addEventListener("input",calc);$("#fLmp",root).addEventListener("change",calc);
+wireSave(root,t(this.name),function(){return summary;});}},
+
+{id:"exames",cat:"heart",icon:"lab",
+name:L("Glicemia, colesterol e pressão","Glucose, cholesterol & BP","Glucemia, colesterol y presión"),
+desc:L("Conversor mg/dL ↔ mmol/L e classificação da pressão arterial.","Converter mg/dL ↔ mmol/L and blood pressure classification.","Conversor mg/dL ↔ mmol/L y clasificación de la presión arterial."),
+render:function(root){
+var S={glucose:L("Glicemia","Glucose","Glucemia"),chol:L("Colesterol total","Total cholesterol","Colesterol total"),
+bp:L("Pressão arterial","Blood pressure","Presión arterial"),
+sys:L("Sistólica (máxima)","Systolic (top)","Sistólica (máxima)"),dia:L("Diastólica (mínima)","Diastolic (bottom)","Diastólica (mínima)"),
+classes:[L("Normal","Normal","Normal"),L("Elevada","Elevated","Elevada"),L("Hipertensão estágio 1","Hypertension stage 1","Hipertensión estadio 1"),
+L("Hipertensão estágio 2","Hypertension stage 2","Hipertensión estadio 2"),L("Crise hipertensiva — procure atendimento","Hypertensive crisis — seek care","Crisis hipertensiva — busca atención")],
+ref:L("Referências rápidas: glicemia de jejum normal abaixo de 100 mg/dL (5,6 mmol/L); colesterol total desejável abaixo de 200 mg/dL (5,2 mmol/L). Valores isolados não fecham diagnóstico.",
+"Quick references: normal fasting glucose below 100 mg/dL (5.6 mmol/L); desirable total cholesterol below 200 mg/dL (5.2 mmol/L). Single values do not make a diagnosis.",
+"Referencias rápidas: glucemia en ayunas normal por debajo de 100 mg/dL (5,6 mmol/L); colesterol total deseable por debajo de 200 mg/dL (5,2 mmol/L). Valores aislados no confirman un diagnóstico."),
+source:L("Conversões: glicemia mmol/L = mg/dL ÷ 18,016; colesterol mmol/L = mg/dL ÷ 38,67. Classificação da pressão pelas diretrizes da American Heart Association (AHA).",
+"Conversions: glucose mmol/L = mg/dL ÷ 18.016; cholesterol mmol/L = mg/dL ÷ 38.67. Blood pressure classification per American Heart Association (AHA) guidelines.",
+"Conversiones: glucemia mmol/L = mg/dL ÷ 18,016; colesterol mmol/L = mg/dL ÷ 38,67. Clasificación de la presión según las guías de la American Heart Association (AHA).")};
+root.innerHTML='<div class="panel"><h3>'+esc(t(S.glucose))+'</h3><div class="opts">'+
+numField("fGluMg","mg/dL","100")+numField("fGluMmol","mmol/L","5,6")+"</div></div>"+
+'<div class="panel"><h3>'+esc(t(S.chol))+'</h3><div class="opts">'+
+numField("fCholMg","mg/dL","200")+numField("fCholMmol","mmol/L","5,2")+"</div></div>"+
+'<div class="panel"><h3>'+esc(t(S.bp))+' (mmHg)</h3><div class="opts">'+
+numField("fSys",t(S.sys),"120")+numField("fDia",t(S.dia),"80")+"</div>"+
+'<div id="bpResult" style="margin-top:14px"><p class="empty-note">'+esc(t(UI.fill))+"</p></div></div>"+
+'<div class="panel"><p class="result-note" style="margin:0">'+esc(t(S.ref))+"</p>"+
+'<p class="source-note">'+esc(t(S.source))+"</p></div>"+saveBtnHTML();
+var summary=null;
+function pair(mgId,mmolId,toMmol,toMg){var mg=$("#"+mgId,root),mm=$("#"+mmolId,root);
+mg.addEventListener("input",function(){var v=parseNum(mg.value);mm.value=isFinite(v)?fmt(toMmol(v),2):"";updateSummary();});
+mm.addEventListener("input",function(){var v=parseNum(mm.value);mg.value=isFinite(v)?fmt(toMg(v),0):"";updateSummary();});}
+function updateSummary(){var parts=[];
+var g=parseNum($("#fGluMg",root).value);if(isFinite(g))parts.push(t(S.glucose)+" "+fmt(g)+" mg/dL");
+var c=parseNum($("#fCholMg",root).value);if(isFinite(c))parts.push(t(S.chol)+" "+fmt(c)+" mg/dL");
+var sys=parseNum($("#fSys",root).value),dia=parseNum($("#fDia",root).value);
+if(sys>0&&dia>0)parts.push(fmt(sys)+"/"+fmt(dia)+" mmHg");
+summary=parts.length?parts.join(" · "):null;setSaveEnabled(root,!!summary);}
+function calcBp(){var sys=parseNum($("#fSys",root).value),dia=parseNum($("#fDia",root).value);
+var box=$("#bpResult",root);
+if(!(sys>=60&&sys<=260&&dia>=30&&dia<=180)){box.innerHTML='<p class="empty-note">'+esc(t(UI.fill))+"</p>";updateSummary();return;}
+var cls=bpClass(sys,dia);
+box.innerHTML='<div class="stats">'+statHTML(fmt(sys)+"/"+fmt(dia),t(S.bp)+" (mmHg)",cls>=3?"heart":"")+
+statHTML(t(S.classes[cls]),"AHA",cls>=3?"heart":"")+"</div>";
+updateSummary();}
+pair("fGluMg","fGluMmol",glucoseToMmol,glucoseToMgdl);
+pair("fCholMg","fCholMmol",cholToMmol,cholToMgdl);
+$("#fSys",root).addEventListener("input",calcBp);$("#fDia",root).addEventListener("input",calcBp);
+wireSave(root,t(this.name),function(){return summary;});}}
+];
+
+var currentCat="all",currentTool=null;
+function renderChips(){var cats=["all"].concat(Object.keys(CATS));
+$("#chips").innerHTML=cats.map(function(c){
+var label=c==="all"?t(UI.all):t(CATS[c]);
+return '<button class="chip" data-cat="'+c+'" aria-pressed="'+(currentCat===c)+"\">"+esc(label)+"</button>";}).join("");
+$$("#chips .chip").forEach(function(b){b.addEventListener("click",function(){currentCat=b.dataset.cat;renderChips();renderGrid();});});}
+function renderGrid(){var q=($("#searchInput").value||"").toLowerCase().trim();
+var list=TOOLS.filter(function(tool){
+if(currentCat!=="all"&&tool.cat!==currentCat)return false;
+if(!q)return true;
+var hay=(t(tool.name)+" "+t(tool.desc)+" "+tool.name.pt+" "+tool.name.en+" "+tool.name.es).toLowerCase();
+return hay.indexOf(q)>=0;});
+$("#toolGrid").innerHTML=list.map(function(tool){
+return '<button class="card" data-tool="'+tool.id+'"><span class="tile">'+ICONS[tool.icon]+"</span><h3>"+esc(t(tool.name))+"</h3><p>"+esc(t(tool.desc))+"</p></button>";}).join("");
+$$("#toolGrid .card").forEach(function(card){card.addEventListener("click",function(){openTool(card.dataset.tool);});});}
+function openTool(id){var tool=TOOLS.filter(function(x){return x.id===id;})[0];if(!tool)return;
+currentTool=tool;$("#homeView").hidden=true;$("#toolView").hidden=false;
+$("#toolTitle").textContent=t(tool.name);$("#toolSub").textContent=t(tool.desc);
+$("#backBtn").textContent=t(UI.back);
+var body=$("#toolBody");body.innerHTML="";tool.render(body);
+window.scrollTo(0,0);}
+function goHome(){currentTool=null;$("#toolView").hidden=true;$("#homeView").hidden=false;renderHistory();window.scrollTo(0,0);}
+function renderStatic(){
+document.documentElement.lang=LANG==="pt"?"pt-BR":LANG;
+$("#badgeText").textContent=t(UI.family);
+$("#heroTitle").innerHTML=t(UI.heroTitle);
+$("#heroSub").textContent=t(UI.heroSub);
+$("#searchInput").placeholder=t(UI.search);
+$("#searchInput").setAttribute("aria-label",t(UI.search));
+$("#disclaimerBox").innerHTML=t(UI.disclaimer);
+$("#seoH2a").textContent=t(UI.seoH2a);$("#seoPa").textContent=t(UI.seoPa);
+$("#seoPb").textContent=t(UI.seoPb);$("#seoH2b").textContent=t(UI.seoH2b);
+$("#faqList").innerHTML=FAQ.map(function(f){
+return "<details><summary>"+esc(t(f[0]))+"</summary><p>"+esc(t(f[1]))+"</p></details>";}).join("");
+$("#footerFam").textContent=t(UI.family);
+$("#footerDisc").textContent=t(UI.footerDisc);
+$("#footerText").textContent=t(UI.footer);
+$("#familyNav").innerHTML=FAMILY.map(function(f){
+var cur=f[0]==="BambuSaúde";
+return '<a href="'+f[1]+'"'+(cur?' class="current" aria-current="page"':"")+">"+esc(f[0])+"</a>";}).join("");
+$$(".lang-switch button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===LANG?"true":"false");});
+renderChips();renderGrid();renderHistory();
+if(currentTool)openTool(currentTool.id);}
+$$(".lang-switch button").forEach(function(b){b.addEventListener("click",function(){
+LANG=b.dataset.lang;try{localStorage.setItem("bambusaude-lang",LANG);}catch(e){}renderStatic();});});
+$("#searchInput").addEventListener("input",renderGrid);
+$("#backBtn").addEventListener("click",goHome);
+$("#brandBtn").addEventListener("click",goHome);
+$("#historyClear").addEventListener("click",function(){
+try{localStorage.removeItem("bambusaude-history");}catch(e){}renderHistory();});
+renderStatic();
+/* Collapse the ad slot if AdSense does not fill it */
+(function(){var checks=0;var iv=setInterval(function(){checks++;
+var ins=$("#adSlot ins");if(!ins){clearInterval(iv);return;}
+if(ins.getAttribute("data-ad-status")==="unfilled"){ $("#adSlot").style.display="none";clearInterval(iv);return;}
+if(ins.offsetHeight>10){clearInterval(iv);return;}
+if(checks>=6){if(ins.offsetHeight<10)$("#adSlot").style.display="none";clearInterval(iv);}},1500);})();
+</script>
+</body>
+</html>
