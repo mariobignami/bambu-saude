@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 8
 .chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;min-height:38px;font-weight:600;font-size:.9rem;color:var(--muted)}
 .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:14px;padding-bottom:20px}
-.card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);width:100%}
+.card{color:inherit;text-decoration:none;cursor:pointer;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);width:100%}
 .card:hover{border-color:var(--accent)}
 .card .tile{width:44px;height:44px;border-radius:11px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
 .card .tile svg{width:24px;height:24px}
@@ -205,6 +205,7 @@ footer .foot-disc{max-width:640px;margin:0 auto 10px;font-size:.84rem}
 <div class="ad-slot" id="adSlot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-format="auto" data-full-width-responsive="true"></ins>
 <script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
 
+<!-- bambu:seo-tool -->
 <footer>
 <div class="fam-title">🎋 <span id="footerFam">Família Bambu</span></div>
 <nav id="familyNav" aria-label="Família Bambu"></nav>
@@ -692,8 +693,8 @@ if(!q)return true;
 var hay=(t(tool.name)+" "+t(tool.desc)+" "+tool.name.pt+" "+tool.name.en+" "+tool.name.es).toLowerCase();
 return hay.indexOf(q)>=0;});
 $("#toolGrid").innerHTML=list.map(function(tool){
-return '<button class="card" data-tool="'+tool.id+'"><span class="tile">'+ICONS[tool.icon]+"</span><h3>"+esc(t(tool.name))+"</h3><p>"+esc(t(tool.desc))+"</p></button>";}).join("");
-$$("#toolGrid .card").forEach(function(card){card.addEventListener("click",function(){openTool(card.dataset.tool);});});}
+return '<a class="card" data-tool="'+tool.id+'" href="/saude/'+BAMBU_TOOL_SLUGS[tool.id]+'/"><span class="tile">'+ICONS[tool.icon]+"</span><h3>"+esc(t(tool.name))+"</h3><p>"+esc(t(tool.desc))+"</p></a>";}).join("");
+$$("#toolGrid .card").forEach(function(card){card.addEventListener("click",function(ev){ev.preventDefault();openTool(card.dataset.tool);bambuPushTool(card.dataset.tool);});});}
 function openTool(id){var tool=TOOLS.filter(function(x){return x.id===id;})[0];if(!tool)return;
 currentTool=tool;$("#homeView").hidden=true;$("#toolView").hidden=false;
 $("#toolTitle").textContent=t(tool.name);$("#toolSub").textContent=t(tool.desc);
@@ -725,11 +726,38 @@ if(currentTool)openTool(currentTool.id);}
 $$(".lang-switch button").forEach(function(b){b.addEventListener("click",function(){
 LANG=b.dataset.lang;try{localStorage.setItem("bambusaude-lang",LANG);}catch(e){}renderStatic();});});
 $("#searchInput").addEventListener("input",renderGrid);
-$("#backBtn").addEventListener("click",goHome);
-$("#brandBtn").addEventListener("click",goHome);
+$("#backBtn").addEventListener("click",function(){goHome();bambuPushHome();});
+$("#brandBtn").addEventListener("click",function(){goHome();bambuPushHome();});
 $("#historyClear").addEventListener("click",function(){
 try{localStorage.removeItem("bambusaude-history");}catch(e){}renderHistory();});
+/* ---------- páginas por ferramenta (Portal Bambu) ---------- */
+var BAMBU_TOOL_SLUGS={"imc":"calculadora-imc","calorias":"calorias-por-dia","agua":"quanta-agua-beber","sono":"calculadora-do-sono","frequencia":"frequencia-cardiaca","peso-ideal":"peso-ideal","gravidez":"calculadora-de-gravidez","exames":"converter-exames"};
+var BAMBU_SLUG_TOOLS={}; Object.keys(BAMBU_TOOL_SLUGS).forEach(function(k){BAMBU_SLUG_TOOLS[BAMBU_TOOL_SLUGS[k]]=k;});
+var BAMBU_DEFAULT_TITLE=document.title;
+function bambuToolFromUrl(){
+  if(window.__BAMBU_INITIAL_TOOL__&&BAMBU_TOOL_SLUGS[window.__BAMBU_INITIAL_TOOL__])return window.__BAMBU_INITIAL_TOOL__;
+  var m=location.pathname.match(/\/saude\/([^\/]+)\/?$/);
+  return m&&BAMBU_SLUG_TOOLS[m[1]]?BAMBU_SLUG_TOOLS[m[1]]:null;
+}
+function bambuToolTitle(id){
+  var tool=TOOLS.filter(function(x){return x.id===id;})[0];
+  if(tool)document.title=t(tool.name)+" online grátis | BambuSaúde";
+}
+function bambuPushTool(id){
+  var slug=BAMBU_TOOL_SLUGS[id]; if(!slug)return;
+  if(location.pathname!==("/saude/"+slug+"/"))history.pushState({bambuTool:id},"","/saude/"+slug+"/"+location.search);
+  bambuToolTitle(id);
+}
+function bambuPushHome(){
+  if(/^\/saude\/[^\/]+\/?$/.test(location.pathname))history.pushState({bambuTool:null},"","/saude/"+location.search);
+  document.title=BAMBU_DEFAULT_TITLE;
+}
+window.addEventListener("popstate",function(e){
+  var id=(e.state&&e.state.bambuTool)||bambuToolFromUrl();
+  if(id){ openTool(id); bambuToolTitle(id); } else { goHome(); document.title=BAMBU_DEFAULT_TITLE; }
+});
 renderStatic();
+(function(){var initial=bambuToolFromUrl();if(initial){openTool(initial);bambuToolTitle(initial);}})();
 /* Collapse the ad slot if AdSense does not fill it */
 (function(){var checks=0;var iv=setInterval(function(){checks++;
 var ins=$("#adSlot ins");if(!ins){clearInterval(iv);return;}
