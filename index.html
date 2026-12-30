@@ -202,10 +202,16 @@ footer .foot-disc{max-width:640px;margin:0 auto 10px;font-size:.84rem}
 </section>
 </main>
 
-<div class="ad-slot" id="adSlot"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-5726177251340565" data-ad-slot="3191846831" data-ad-format="auto" data-full-width-responsive="true"></ins>
-<script>(adsbygoogle=window.adsbygoogle||[]).push({});</script></div>
+
 
 <!-- bambu:seo-tool -->
+
+<section class="bambu-conteudo-editorial" style="max-width:880px;margin:40px auto;padding:0 20px;line-height:1.65">
+<h2>Calculadoras de saúde para acompanhar o básico</h2>
+<p>Nesta frente ficam calculadoras como IMC e outras estimativas de saúde e bem-estar, para você acompanhar indicadores simples do corpo e da rotina.</p>
+<p>Serve para quem quer ter uma referência rápida do índice de massa corporal, estimar necessidade de água ou calorias e acompanhar a evolução ao longo do tempo, sempre como ponto de partida para cuidar melhor da saúde.</p>
+<p>Limites importantes: nenhuma calculadora substitui médico, nutricionista ou exame. IMC, por exemplo, não distingue músculo de gordura e não vale igual para atletas, gestantes, idosos e crianças. Se algo preocupa você, procure um profissional de saúde.</p>
+</section>
 <footer>
 <div class="fam-title">🎋 <span id="footerFam">Família Bambu</span></div>
 <nav id="familyNav" aria-label="Família Bambu"></nav>
@@ -223,7 +229,7 @@ var LANG="pt";
 try{var q=new URLSearchParams(location.search).get("lang");var savedLang=localStorage.getItem("bambusaude-lang");
 if(q&&["pt","en","es"].indexOf(q)>=0)LANG=q;
 else if(savedLang&&["pt","en","es"].indexOf(savedLang)>=0)LANG=savedLang;
-else{var nl=(navigator.language||"en").toLowerCase();LANG=nl.indexOf("pt")===0?"pt":(nl.indexOf("es")===0?"es":"en");}}catch(e){}
+else{var nl='pt';LANG=nl.indexOf("pt")===0?"pt":(nl.indexOf("es")===0?"es":"en");}}catch(e){}
 function t(o){return o[LANG]||o.en;}
 function locale(){return LANG==="pt"?"pt-BR":(LANG==="es"?"es-ES":"en-US");}
 function fmt(n,dec){if(n==null||!isFinite(n))return "—";return n.toLocaleString(locale(),{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0});}
